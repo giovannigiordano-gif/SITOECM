@@ -372,3 +372,10 @@ Cloudflare, hosting Rocket.net con il plugin LeadConnector), tramite il server M
 - Il percorso REST `ecm/v1/contact` di ECM Core resta nel plugin ma nessuna pagina lo usa più.
 - Verificato sul sito: pagina 200, nessun modulo, 3 canali, nessun errore JavaScript su PC e mobile. Il test
   `tools/test/forms-filters.mjs` ora controlla i canali al posto del modulo.
+
+### Corso del cavallo disponibile (11/12/2026)
+
+- "Metabolismo, nutrizione e performance nel cane sportivo e nel cavallo atleta" (ID 152) passa da **Pre-ordine** a
+  **Disponibile** sul sito; era l'unico corso in pre-ordine. Scheda, catalogo e home mostrano ora "Disponibile".
+- `tools/migrate/overrides.json` fissa lo stato `disponibile` per questo corso, così una nuova importazione non
+  riporta il pre-ordine letto dal vecchio sito Thinkific.
