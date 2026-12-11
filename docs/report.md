@@ -136,7 +136,7 @@ Normalizzati anche i caratteri incollati da PDF (legature "ﬁ", separatori di r
 6. **Docenti**: i profili non hanno un campo "qualifica" separato (lasciato vuoto, compilabile); la pagina vendite cita 8 docenti in più, non presenti sul sito principale e non importati.
 7. **Testimonianze video** (9 su Vimeo nella pagina vendite) non importate; titoli diversi tra card e pagina corso (vale il titolo della pagina).
 8. **Privacy**: la policy in PDF non menziona i nuovi moduli (contatti, newsletter) e il nuovo banner cookie: da aggiornare con il consulente privacy. Oggi il sito Thinkific usa iubenda; il nuovo banner è nativo del tema (consenso granulare, preferenze riapribili dal footer). Se si preferisce iubenda, basta incollarne il codice al posto del banner.
-9. **Email del modulo contatti**: arrivano a info@ (opzione modificabile). Consigliato un plugin SMTP (es. WP Mail SMTP con le credenziali della casella) per evitare lo spam.
+9. **Modulo contatti**: tolto dalla pagina Contatti l'11/12/2026 (restano email e WhatsApp). Le email del sito (newsletter, notifiche) restano da mandare con un plugin SMTP (es. WP Mail SMTP con le credenziali della casella) per evitare lo spam.
 
 ## 10. Checklist per la messa online
 
@@ -155,7 +155,7 @@ Normalizzati anche i caratteri incollati da PDF (legature "ﬁ", separatori di r
 
 **Servizi**
 10. Newsletter: oggi i contatti sono raccolti da WordPress (Iscritti newsletter, export CSV). Consigliato **Brevo** (azienda e server UE, adatto al GDPR, piano gratuito per volumi ridotti; verificare i limiti attuali): creare la lista, inserire API key e ID lista in Impostazioni ECM › Newsletter; importare in Brevo gli iscritti esistenti di Thinkific (Leads) e quelli raccolti nel frattempo. In alternativa Mailchimp è già supportato.
-11. SMTP per le email del sito; prova di invio del modulo contatti.
+11. SMTP per le email del sito.
 12. Analytics (se usati): incollare il codice in Impostazioni ECM › Newsletter e cookie (si attiva solo dopo il consenso "Statistici").
 13. Hosting: lasciare il blocco "ECM Cache" nell'`.htaccess` (impedisce al browser di tenere in cache l'HTML per una settimana, impostazione di default Hostinger); backup automatico attivo.
 14. Pulizia: cancellare `wp-content/uploads/ecm-import/` (bundle di importazione, già protetto da accesso diretto) quando non serve più; decidere se mantenere l'accesso Novamira.
@@ -363,3 +363,12 @@ Cloudflare, hosting Rocket.net con il plugin LeadConnector), tramite il server M
   scansionabile") e Google non indicizza il dominio temporaneo.
 - Da fare alla messa online: collegare il dominio, controllare `/robots.txt` e inviare `/sitemap_index.xml` in
   Google Search Console.
+
+### Pagina Contatti senza modulo (11/12/2026)
+
+- Su richiesta, la pagina `/contatti/` mostra solo i canali diretti: email della segreteria, email del supporto
+  studenti e WhatsApp (dalle Impostazioni ECM). Il modulo "Richiedi informazioni" e i suoi stili sono stati tolti
+  dal tema; il CSS è stato ricompilato.
+- Il percorso REST `ecm/v1/contact` di ECM Core resta nel plugin ma nessuna pagina lo usa più.
+- Verificato sul sito: pagina 200, nessun modulo, 3 canali, nessun errore JavaScript su PC e mobile. Il test
+  `tools/test/forms-filters.mjs` ora controlla i canali al posto del modulo.

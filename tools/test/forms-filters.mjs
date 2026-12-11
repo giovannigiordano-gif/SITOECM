@@ -1,5 +1,4 @@
-// Test funzionali: filtri del catalogo (senza reload, URL condivisibili), form contatti (validazione) e newsletter.
-// Il modulo contatti NON viene inviato con dati validi (manderebbe una email reale alla segreteria).
+// Test funzionali: filtri del catalogo (senza reload, URL condivisibili), pagina contatti (solo canali) e newsletter.
 import { chromium } from 'playwright';
 
 const BASE = process.env.ECM_BASE || 'https://soothing-khaki-okapi-74.hostingersite.com';
@@ -44,26 +43,11 @@ visible = await page.locator('[data-course]:not([hidden])').count();
 ok('link condiviso applica i filtri al caricamento', visible > 0 && visible <= 5, `${visible}`);
 ok('chip area attivo dal link', await page.locator('input[name="area"][value="nutrizione-animale"]').isChecked());
 
-// --- Contatti: validazione ---
+// --- Contatti: solo canali diretti, nessun modulo (dall'11/12/2026) ---
 await page.goto(`${BASE}/contatti/`, { waitUntil: 'networkidle' });
-await page.click('form[data-form="contact"] button[type="submit"]');
-await page.waitForTimeout(500);
-const errNome = await page.locator('[data-error-for="nome"]').textContent();
-const errPriv = await page.locator('[data-error-for="privacy"]').textContent();
-ok('contatti: errori inline sui campi obbligatori', !!errNome && !!errPriv, `${errNome} / ${errPriv}`);
-ok('contatti: focus sul primo campo non valido', await page.evaluate(() => document.activeElement?.id === 'cf-nome'));
-await page.fill('#cf-email', 'non-una-email');
-await page.locator('#cf-email').blur();
-ok('contatti: email non valida segnalata', ((await page.locator('[data-error-for="email"]').textContent()) || '').length > 5);
-// validazione lato server (REST) senza invio email: payload incompleto
-const rest = await page.evaluate(async () => {
-	const fd = new FormData();
-	fd.append('nome', 'Test');
-	fd.append('_ts', String(Math.floor(Date.now() / 1000) - 60));
-	const r = await fetch(window.ECM.rest + 'contact', { method: 'POST', headers: { 'X-WP-Nonce': window.ECM.nonce }, body: fd });
-	return { status: r.status, json: await r.json() };
-});
-ok('contatti: il server rifiuta un invio incompleto con messaggi in italiano', rest.status === 422 && !!rest.json.errors, `${rest.status} ${JSON.stringify(rest.json.errors || {}).slice(0, 120)}`);
+const canali = await page.locator('.channel').count();
+const moduli = await page.locator('form[data-form="contact"]').count();
+ok('contatti: canali diretti senza modulo', canali === 3 && moduli === 0, `${canali} canali, ${moduli} moduli`);
 
 // --- Newsletter: iscrizione di prova ---
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });

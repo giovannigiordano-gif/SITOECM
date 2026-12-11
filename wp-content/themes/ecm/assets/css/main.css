@@ -4684,29 +4684,6 @@ body:has(.site-header:not(.is-hidden)) .filters {
 	background-size: 100% 2px;
 	color: var(--c-crimson-deep);
 }
-.contact-form {
-	background: var(--c-paper-2);
-}
-.contact-form__grid {
-	display: grid;
-	gap: var(--s-7) var(--gutter);
-}
-@media (min-width: 1000px) {
-	.contact-form__grid {
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-	}
-	.contact-form__head {
-		grid-column: 1 / span 4;
-	}
-	.contact-form__grid > .form {
-		grid-column: 6 / -1;
-	}
-}
-.contact-form__head p {
-	margin-top: var(--s-4);
-	color: var(--c-ink-soft);
-	max-width: 34ch;
-}
 
 /* 404 */
 
