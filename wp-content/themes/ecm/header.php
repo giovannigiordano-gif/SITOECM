@@ -44,13 +44,13 @@ $ecm_login = (string) ecm_opt( 'login_url', '' );
 				<?php
 				echo ecm_button( // phpcs:ignore WordPress.Security.EscapeOutput
 					array(
-						'label'    => __( 'Accedi', 'ecm' ),
+						'label'    => __( 'Area riservata', 'ecm' ),
 						'url'      => $ecm_login,
 						'variant'  => 'secondary',
 						'icon'     => 'sign-in',
 						'icon_pos' => 'start',
 						'class'    => 'btn--sm btn--login',
-						'attrs'    => array( 'aria-label' => __( 'Accedi alla piattaforma dei corsi', 'ecm' ) ),
+						'attrs'    => array( 'aria-label' => __( 'Accedi all\'area riservata dei corsi', 'ecm' ) ),
 					)
 				);
 				?>
@@ -83,7 +83,7 @@ $ecm_login = (string) ecm_opt( 'login_url', '' );
 				<?php
 				echo ecm_button( // phpcs:ignore WordPress.Security.EscapeOutput
 					array(
-						'label'    => __( 'Accedi alla piattaforma', 'ecm' ),
+						'label'    => __( 'Accedi all\'area riservata', 'ecm' ),
 						'url'      => $ecm_login,
 						'variant'  => 'on-ink',
 						'icon'     => 'sign-in',
